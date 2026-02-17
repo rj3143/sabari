@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TVK Sabari | South Chennai District Secretary</title>
+
+  <style>
+    /* ================================
+       GLOBAL STYLES
+    ================================= */
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body{
+      background:#fff;
+      color:#111;
+      overflow-x:hidden;
+    }
+
+    :root{
+      --tvk-red:#b80000;
+      --tvk-yellow:#ffcc00;
+      --tvk-dark:#111;
+      --white:#ffffff;
+      --light:#f8f8f8;
+      --shadow:0 6px 25px rgba(0,0,0,0.15);
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    /* ================================
+       TOP BAR
+    ================================= */
+    .topbar{
+      background:var(--tvk-dark);
+      color:white;
+      padding:8px 15px;
+      font-size:14px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .topbar span{
+      margin:3px 0;
+    }
+
+    .lang-btn{
+      background:var(--tvk-yellow);
+      border:none;
+      padding:7px 16px;
+      font-weight:bold;
+      cursor:pointer;
+      border-radius:5px;
+      transition:0.3s;
+    }
+
+    .lang-btn:hover{
+      background:var(--tvk-red);
+      color:white;
+    }
+
+    /* ================================
+       NAVBAR
+    ================================= */
+    header{
+      position:sticky;
+      top:0;
+      z-index:999;
+      background:white;
+      box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .navbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:12px 20px;
+    }
+
+    .logo-area{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .logo-area img{
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      border:3px solid var(--tvk-red);
+      object-fit:cover;
+      background:white;
+    }
+
+    .logo-area h2{
+      font-size:20px;
+      color:var(--tvk-red);
+      line-height:1.2;
+    }
+
+    .logo-area small{
+      display:block;
+      color:#444;
+      font-size:12px;
+      font-weight:600;
+    }
+
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      font-weight:700;
+      color:#111;
+      padding:8px 12px;
+      border-radius:6px;
+      transition:0.3s;
+      font-size:14px;
+    }
+
+    nav ul li a:hover{
+      background:var(--tvk-red);
+      color:white;
+    }
+
+    /* ================================
+       HERO SECTION
+    ================================= */
+    .hero{
+      width:100%;
+      height:85vh;
+      background:url("TVK XPOST.png") center/cover no-repeat;
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.45);
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:5;
+      max-width:900px;
+      text-align:center;
+      padding:20px;
+      color:white;
+    }
+
+    .hero-content h1{
+      font-size:50px;
+      margin-bottom:12px;
+      text-shadow:2px 2px 10px rgba(0,0,0,0.6);
+    }
+
+    .hero-content h3{
+      font-size:22px;
+      font-weight:600;
+      margin-bottom:18px;
+      color:var(--tvk-yellow);
+      text-shadow:2px 2px 8px rgba(0,0,0,0.6);
+    }
+
+    .hero-content p{
+      font-size:17px;
+      line-height:1.6;
+      max-width:750px;
+      margin:auto;
+    }
+
+    .hero-buttons{
+      margin-top:25px;
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:12px 25px;
+      border-radius:30px;
+      border:none;
+      font-weight:700;
+      cursor:pointer;
+      font-size:15px;
+      transition:0.3s;
+      text-decoration:none;
+      display:inline-block;
+    }
+
+    .btn-red{
+      background:var(--tvk-red);
+      color:white;
+    }
+
+    .btn-red:hover{
+      background:var(--tvk-yellow);
+      color:black;
+    }
+
+    .btn-yellow{
+      background:var(--tvk-yellow);
+      color:black;
+    }
+
+    .btn-yellow:hover{
+      background:white;
+      color:var(--tvk-red);
+    }
+
+    /* ================================
+       SECTION STYLES
+    ================================= */
+    section{
+      padding:60px 20px;
+    }
+
+    .container{
+      max-width:1150px;
+      margin:auto;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:35px;
+    }
+
+    .section-title h2{
+      font-size:34px;
+      color:var(--tvk-red);
+    }
+
+    .section-title p{
+      margin-top:10px;
+      color:#555;
+      font-size:16px;
+      max-width:800px;
+      margin-left:auto;
+      margin-right:auto;
+      line-height:1.6;
+    }
+
+    /* ================================
+       ABOUT SECTION
+    ================================= */
+    .about-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:30px;
+      align-items:center;
+    }
+
+    .about-grid img{
+      width:100%;
+      border-radius:15px;
+      box-shadow:var(--shadow);
+      border:5px solid var(--tvk-yellow);
+    }
+
+    .about-grid h3{
+      font-size:26px;
+      margin-bottom:10px;
+      color:var(--tvk-dark);
+    }
+
+    .about-grid p{
+      font-size:16px;
+      line-height:1.8;
+      color:#444;
+      margin-bottom:15px;
+    }
+
+    .highlight-box{
+      background:linear-gradient(90deg,var(--tvk-red),var(--tvk-yellow));
+      color:white;
+      padding:15px;
+      border-radius:12px;
+      font-weight:700;
+      margin-top:15px;
+      box-shadow:var(--shadow);
+    }
+
+    /* ================================
+       CARDS SECTION
+    ================================= */
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:white;
+      border-radius:16px;
+      padding:20px;
+      box-shadow:var(--shadow);
+      transition:0.3s;
+      border-top:6px solid var(--tvk-red);
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+    }
+
+    .card h3{
+      color:var(--tvk-red);
+      font-size:20px;
+      margin-bottom:10px;
+    }
+
+    .card p{
+      color:#444;
+      font-size:15px;
+      line-height:1.7;
+    }
+
+    /* ================================
+       GALLERY
+    ================================= */
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:18px;
+    }
+
+    .gallery-grid img{
+      width:100%;
+      border-radius:14px;
+      box-shadow:var(--shadow);
+      transition:0.3s;
+      border:4px solid var(--tvk-yellow);
+    }
+
+    .gallery-grid img:hover{
+      transform:scale(1.03);
+      border-color:var(--tvk-red);
+    }
+
+    /* ================================
+       CONTACT
+    ================================= */
+    .contact-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:25px;
+    }
+
+    form{
+      background:white;
+      padding:25px;
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      border-top:6px solid var(--tvk-yellow);
+    }
+
+    form input, form textarea{
+      width:100%;
+      padding:12px;
+      margin-bottom:12px;
+      border-radius:10px;
+      border:1px solid #ccc;
+      outline:none;
+      font-size:15px;
+    }
+
+    form textarea{
+      height:110px;
+      resize:none;
+    }
+
+    form button{
+      width:100%;
+      background:var(--tvk-red);
+      color:white;
+      padding:12px;
+      border:none;
+      font-weight:700;
+      font-size:16px;
+      border-radius:12px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    form button:hover{
+      background:var(--tvk-yellow);
+      color:black;
+    }
+
+    .contact-info{
+      background:linear-gradient(180deg,var(--tvk-red),var(--tvk-yellow));
+      color:white;
+      padding:25px;
+      border-radius:16px;
+      box-shadow:var(--shadow);
+    }
+
+    .contact-info h3{
+      font-size:22px;
+      margin-bottom:12px;
+    }
+
+    .contact-info p{
+      font-size:15px;
+      line-height:1.7;
+      margin-bottom:10px;
+    }
+
+    /* ================================
+       FOOTER
+    ================================= */
+    footer{
+      background:#111;
+      color:white;
+      padding:25px;
+      text-align:center;
+      font-size:14px;
+      border-top:5px solid var(--tvk-yellow);
+    }
+
+    /* ================================
+       WHATSAPP FLOAT BUTTON
+    ================================= */
+    .whatsapp{
+      position:fixed;
+      bottom:20px;
+      right:20px;
+      background:#25D366;
+      color:white;
+      padding:14px 18px;
+      border-radius:50px;
+      font-weight:800;
+      text-decoration:none;
+      box-shadow:var(--shadow);
+      z-index:999;
+      transition:0.3s;
+    }
+
+    .whatsapp:hover{
+      transform:scale(1.05);
+    }
+
+    /* ================================
+       RESPONSIVE
+    ================================= */
+    @media(max-width:850px){
+      .about-grid{
+        grid-template-columns:1fr;
+      }
+      .contact-grid{
+        grid-template-columns:1fr;
+      }
+      .hero-content h1{
+        font-size:36px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <span id="topText">Welcome to the Official Website of TVK Sabari</span>
+    <button class="lang-btn" onclick="toggleLanguage()">தமிழ் / English</button>
+  </div>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="navbar">
+      <div class="logo-area">
+        <img src="Sabari 3.png" alt="TVK Sabari">
+        <div>
+          <h2 id="nameTitle">TVK Sabari</h2>
+          <small id="designationTitle">South Chennai District Secretary | Tamilaga Vetri Kazhagam</small>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#home" id="navHome">Home</a></li>
+          <li><a href="#about" id="navAbout">About</a></li>
+          <li><a href="#vision" id="navVision">Vision</a></li>
+          <li><a href="#activities" id="navActivities">Activities</a></li>
+          <li><a href="#gallery" id="navGallery">Gallery</a></li>
+          <li><a href="#updates" id="navUpdates">Updates</a></li>
+          <li><a href="#contact" id="navContact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1 id="heroName">TVK SABARI</h1>
+      <h3 id="heroRole">South Chennai District Secretary - Tamilaga Vetri Kazhagam</h3>
+      <p id="heroText">
+        Dedicated to the people. Committed to public welfare. Working with integrity, discipline, and the vision of a developed Tamil Nadu.
+        A leader who believes in service, transparency, and continuous progress.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#about" class="btn btn-red" id="btnKnowMore">Know More</a>
+        <a href="#contact" class="btn btn-yellow" id="btnMeet">Meet & Contact</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-title">
+        <h2 id="aboutTitle">About TVK Sabari</h2>
+        <p id="aboutDesc">
+          A dynamic leader of Tamilaga Vetri Kazhagam (TVK), dedicated to empowering people and building a stronger future for Tamil Nadu.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <img src="Sabari 3.png" alt="Sabari">
+
+        <div>
+          <h3 id="aboutHeading">A Leader With People’s Trust</h3>
+          <p id="aboutPara1">
+            TVK Sabari (Vijay Sabarinathan) is the South Chennai District Secretary of Tamilaga Vetri Kazhagam. 
+            He is widely known for his disciplined approach, people-friendly attitude, and strong commitment to public welfare.
+          </p>
+
+          <p id="aboutPara2">
+            He strongly believes that true leadership means serving the people without discrimination. His activities focus on 
+            youth empowerment, employment support, education development, public grievance resolution, and social welfare.
+          </p>
+
+          <div class="highlight-box" id="aboutHighlight">
+            “Public Service is my Responsibility, People’s Welfare is my Priority.”
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISION -->
+  <section id="vision" style="background:var(--light);">
+    <div class="container">
+      <div class="section-title">
+        <h2 id="visionTitle">Vision & Mission</h2>
+        <p id="visionDesc">
+          Building a prosperous, corruption-free, educated and empowered Tamil Nadu under the guiding principles of Tamilaga Vetri Kazhagam.
+        </p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3 id="visionCard1Title">Vision</h3>
+          <p id="visionCard1Text">
+            To create a modern Tamil Nadu where every citizen has equal opportunities, strong education, healthcare access,
+            and dignity in livelihood.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="visionCard2Title">Mission</h3>
+          <p id="visionCard2Text">
+            To implement transparent governance, support youth employment, strengthen public welfare schemes,
+            and ensure people-centered development.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="visionCard3Title">Core Values</h3>
+          <p id="visionCard3Text">
+            Integrity, Discipline, Equality, Justice, Social Responsibility, and Continuous Progress for Tamil Nadu.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="visionCard4Title">TVK Commitment</h3>
+          <p id="visionCard4Text">
+            To work under the leadership and ideology of Tamilaga Vetri Kazhagam, ensuring people’s rights,
+            welfare, and future security.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITIES -->
+  <section id="activities">
+    <div class="container">
+      <div class="section-title">
+        <h2 id="activityTitle">Public Welfare Activities</h2>
+        <p id="activityDesc">
+          Serving society is not a duty, it is a responsibility. TVK Sabari continuously engages in welfare activities and public support programs.
+        </p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3 id="act1Title">People’s Grievance Support</h3>
+          <p id="act1Text">
+            Addressing public issues through direct interaction, petition collection, and guiding citizens in government-related processes.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="act2Title">Youth Empowerment Programs</h3>
+          <p id="act2Text">
+            Motivating youth with career guidance, skill training awareness, employment opportunities, and leadership development.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="act3Title">Education & Student Support</h3>
+          <p id="act3Text">
+            Helping students with educational awareness, scholarship guidance, and promoting quality education for every child.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="act4Title">Medical & Health Camps</h3>
+          <p id="act4Text">
+            Organizing free medical camps, blood donation drives, and awareness programs to ensure community health improvement.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="act5Title">Women Welfare Initiatives</h3>
+          <p id="act5Text">
+            Supporting women’s self-help groups, awareness on safety and rights, and empowerment through training programs.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="act6Title">Social Justice & Equality</h3>
+          <p id="act6Text">
+            Fighting against discrimination and ensuring equal rights, respect, and welfare for every citizen in Tamil Nadu.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UPDATES -->
+  <section id="updates" style="background:var(--light);">
+    <div class="container">
+      <div class="section-title">
+        <h2 id="updateTitle">News & Special Updates</h2>
+        <p id="updateDesc">
+          Stay updated with the latest announcements, welfare programs, and party activities conducted in South Chennai.
+        </p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3 id="news1Title">District Welfare Meeting</h3>
+          <p id="news1Text">
+            South Chennai TVK district-level meeting conducted to plan upcoming welfare programs and strengthen public support activities.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="news2Title">Youth Development Drive</h3>
+          <p id="news2Text">
+            Special youth development campaign launched to encourage employment guidance, training awareness, and leadership motivation.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="news3Title">Public Support Helpline</h3>
+          <p id="news3Text">
+            Public grievance support is active. Citizens can contact for guidance related to government services and social support programs.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-title">
+        <h2 id="galleryTitle">Gallery</h2>
+        <p id="galleryDesc">
+          Moments of service, leadership, and dedication towards the people of South Chennai.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <img src="Sabari 3.png" alt="Sabari Photo">
+        <img src="TVK XPOST.png" alt="TVK Banner">
+        <img src="Sabari 3.png" alt="Sabari Photo">
+        <img src="TVK XPOST.png" alt="TVK Banner">
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="background:var(--light);">
+    <div class="container">
+      <div class="section-title">
+        <h2 id="contactTitle">Contact & Public Support</h2>
+        <p id="contactDesc">
+          Reach out for public welfare support, grievances, development proposals, party membership, and volunteering opportunities.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <form onsubmit="sendWhatsApp(); return false;">
+          <input type="text" id="cname" placeholder="Your Name" required>
+          <input type="text" id="cphone" placeholder="Mobile Number" required>
+          <textarea id="cmessage" placeholder="Your Message / Grievance Details" required></textarea>
+          <button type="submit" id="contactBtn">Send via WhatsApp</button>
+        </form>
+
+        <div class="contact-info">
+          <h3 id="officeTitle">Office Address</h3>
+          <p id="officeText">
+            South Chennai District Office,<br>
+            Tamilaga Vetri Kazhagam (TVK), Chennai, Tamil Nadu.
+          </p>
+
+          <h3 id="supportTitle">Public Support</h3>
+          <p id="supportText">
+            We are committed to hearing your concerns and working towards solutions. 
+            Your voice matters, your welfare is our priority.
+          </p>
+
+          <h3 id="joinTitle">Join TVK Movement</h3>
+          <p id="joinText">
+            Become part of Tamilaga Vetri Kazhagam. Volunteer, support development activities, and be a part of Tamil Nadu’s victory journey.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p id="footerText">
+      © 2026 TVK Sabari | South Chennai District Secretary - Tamilaga Vetri Kazhagam | All Rights Reserved.
+    </p>
+  </footer>
+
+  <!-- WHATSAPP BUTTON -->
+  <a class="whatsapp" href="https://wa.me/919999999999" target="_blank">
+    WhatsApp
+  </a>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    let isTamil = false;
+
+    function toggleLanguage(){
+      isTamil = !isTamil;
+
+      if(isTamil){
+
+        document.getElementById("topText").innerText="TVK சபரி அதிகாரப்பூர்வ இணையதளத்திற்கு வரவேற்கிறோம்";
+
+        document.getElementById("nameTitle").innerText="TVK சபரி";
+        document.getElementById("designationTitle").innerText="தென் சென்னை மாவட்ட செயலாளர் | தமிழக வெற்றி கழகம்";
+
+        document.getElementById("navHome").innerText="முகப்பு";
+        document.getElementById("navAbout").innerText="சபரி பற்றி";
+        document.getElementById("navVision").innerText="நோக்கம்";
+        document.getElementById("navActivities").innerText="சேவைகள்";
+        document.getElementById("navGallery").innerText="படங்கள்";
+        document.getElementById("navUpdates").innerText="செய்திகள்";
+        document.getElementById("navContact").innerText="தொடர்பு";
+
+        document.getElementById("heroName").innerText="TVK சபரி";
+        document.getElementById("heroRole").innerText="தென் சென்னை மாவட்ட செயலாளர் - தமிழக வெற்றி கழகம்";
+        document.getElementById("heroText").innerText="மக்களுக்காக அர்ப்பணிக்கப்பட்டவர். பொதுநலனுக்காக உறுதியுடன் செயல்படுபவர். நேர்மை, ஒழுக்கம் மற்றும் வளர்ச்சியின் பாதையில் தமிழ்நாட்டை முன்னேற்றும் நோக்குடன் செயல்படுபவர்.";
+
+        document.getElementById("btnKnowMore").innerText="மேலும் அறிய";
+        document.getElementById("btnMeet").innerText="தொடர்பு கொள்ள";
+
+        document.getElementById("aboutTitle").innerText="TVK சபரி பற்றி";
+        document.getElementById("aboutDesc").innerText="தமிழக வெற்றி கழகத்தின் முக்கிய தலைவர்களில் ஒருவர். மக்களின் நலனுக்காக தொடர்ந்து உழைக்கும் ஒரு மக்கள் சேவகர்.";
+
+        document.getElementById("aboutHeading").innerText="மக்களின் நம்பிக்கையுடன் ஒரு தலைமை";
+        document.getElementById("aboutPara1").innerText="TVK சபரி (விஜய் சபரிநாதன்) தமிழக வெற்றி கழகத்தின் தென் சென்னை மாவட்ட செயலாளராக செயல்படுகிறார். மக்கள் நலன், ஒழுக்கம் மற்றும் பொதுசேவையில் அவர் மிகுந்த அர்ப்பணிப்புடன் உள்ளார்.";
+        document.getElementById("aboutPara2").innerText="இளைஞர் மேம்பாடு, கல்வி உதவி, வேலைவாய்ப்பு விழிப்புணர்வு, பொதுமக்களின் குறைகளை தீர்ப்பது போன்ற பல சேவைகளில் தொடர்ந்து ஈடுபட்டு வருகிறார்.";
+        document.getElementById("aboutHighlight").innerText="“மக்கள் சேவையே என் கடமை, மக்கள் நலனே என் இலக்கு.”";
+
+        document.getElementById("visionTitle").innerText="நோக்கும் இலக்கும்";
+        document.getElementById("visionDesc").innerText="வளர்ச்சியடைந்த, ஊழல் இல்லாத, கல்வியறிவு பெற்ற, சமத்துவமான தமிழ்நாட்டை உருவாக்குவதே எங்கள் நோக்கம்.";
+
+        document.getElementById("visionCard1Title").innerText="நோக்கம்";
+        document.getElementById("visionCard1Text").innerText="ஒவ்வொரு குடிமகனுக்கும் சம வாய்ப்புகள், தரமான கல்வி, மருத்துவ வசதி, வாழ்க்கை மரியாதை ஆகியவை கிடைக்கும் தமிழ்நாட்டை உருவாக்குதல்.";
+
+        document.getElementById("visionCard2Title").innerText="இலக்கு";
+        document.getElementById("visionCard2Text").innerText="வெளிப்படையான ஆட்சி, இளைஞர்களுக்கு வேலை வாய்ப்பு வழிகாட்டுதல், மக்கள் நலத் திட்டங்களை வலுப்படுத்துதல்.";
+
+        document.getElementById("visionCard3Title").innerText="அடிப்படை மதிப்புகள்";
+        document.getElementById("visionCard3Text").innerText="நேர்மை, ஒழுக்கம், சமத்துவம், சமூக நீதி, பொறுப்பு, முன்னேற்றம்.";
+
+        document.getElementById("visionCard4Title").innerText="TVK உறுதி";
+        document.getElementById("visionCard4Text").innerText="தமிழக வெற்றி கழகத்தின் கொள்கைகளை பின்பற்றி மக்களின் உரிமைகள் மற்றும் நலனுக்காக செயல்படுவது.";
+
+        document.getElementById("activityTitle").innerText="மக்கள் சேவை செயல்பாடுகள்";
+        document.getElementById("activityDesc").innerText="சமூக சேவை என்பது கடமை அல்ல, பொறுப்பு. மக்களின் நலனுக்காக தொடர்ந்து செயல்படுகிறோம்.";
+
+        document.getElementById("act1Title").innerText="மக்கள் குறை தீர்ப்பு சேவை";
+        document.getElementById("act1Text").innerText="மக்களின் குறைகளை நேரடியாக கேட்டு, மனுக்கள் பெற்று தீர்வு காண உதவுதல்.";
+
+        document.getElementById("act2Title").innerText="இளைஞர் மேம்பாட்டு திட்டங்கள்";
+        document.getElementById("act2Text").innerText="இளைஞர்களுக்கு வேலைவாய்ப்பு, திறன் மேம்பாடு, வழிகாட்டுதல், தலைமை வளர்ச்சி வழங்குதல்.";
+
+        document.getElementById("act3Title").innerText="கல்வி மற்றும் மாணவர் உதவி";
+        document.getElementById("act3Text").innerText="மாணவர்களுக்கு கல்வி உதவி, உதவித்தொகை வழிகாட்டுதல், கல்வி முன்னேற்றம்.";
+
+        document.getElementById("act4Title").innerText="மருத்துவ முகாம்கள்";
+        document.getElementById("act4Text").innerText="இலவச மருத்துவ முகாம், இரத்ததான முகாம் மற்றும் சுகாதார விழிப்புணர்வு நிகழ்ச்சிகள்.";
+
+        document.getElementById("act5Title").innerText="பெண்கள் நலன்";
+        document.getElementById("act5Text").innerText="பெண்கள் பாதுகாப்பு, உரிமை விழிப்புணர்வு மற்றும் திறன் பயிற்சி மூலம் முன்னேற்றம்.";
+
+        document.getElementById("act6Title").innerText="சமூக நீதி & சமத்துவம்";
+        document.getElementById("act6Text").innerText="பாகுபாடு இல்லாத சமுதாயத்தை உருவாக்கவும் சம உரிமை வழங்கவும் தொடர்ந்து செயல்படுதல்.";
+
+        document.getElementById("updateTitle").innerText="செய்திகள் & சிறப்பு அறிவிப்புகள்";
+        document.getElementById("updateDesc").innerText="தென் சென்னை மாவட்டத்தில் நடைபெறும் நிகழ்வுகள் மற்றும் நலத் திட்டங்களின் தகவல்கள்.";
+
+        document.getElementById("news1Title").innerText="மாவட்ட நலக் கூட்டம்";
+        document.getElementById("news1Text").innerText="தென் சென்னை மாவட்டத்தில் நடைபெற்ற கூட்டத்தில் புதிய மக்கள் நலத் திட்டங்கள் குறித்து ஆலோசிக்கப்பட்டது.";
+
+        document.getElementById("news2Title").innerText="இளைஞர் வளர்ச்சி இயக்கம்";
+        document.getElementById("news2Text").innerText="வேலைவாய்ப்பு வழிகாட்டுதல் மற்றும் திறன் மேம்பாட்டிற்கான இயக்கம் தொடங்கப்பட்டது.";
+
+        document.getElementById("news3Title").innerText="மக்கள் உதவி மையம்";
+        document.getElementById("news3Text").innerText="அரசு சேவைகள் தொடர்பான வழிகாட்டலுக்கு மக்கள் உதவி மையம் செயல்படுகிறது.";
+
+        document.getElementById("galleryTitle").innerText="படங்கள்";
+        document.getElementById("galleryDesc").innerText="சேவை மற்றும் மக்களுடன் இணைந்த நினைவுகளை காணலாம்.";
+
+        document.getElementById("contactTitle").innerText="தொடர்பு & மக்கள் உதவி";
+        document.getElementById("contactDesc").innerText="மக்கள் குறைகள், சமூக சேவை, உறுப்பினர் சேர்க்கை மற்றும் ஆதரவு தொடர்பாக எங்களை அணுகலாம்.";
+
+        document.getElementById("contactBtn").innerText="WhatsApp மூலம் அனுப்பவும்";
+
+        document.getElementById("officeTitle").innerText="அலுவலக முகவரி";
+        document.getElementById("officeText").innerText="தென் சென்னை மாவட்ட அலுவலகம்,\nதமிழக வெற்றி கழகம் (TVK), சென்னை, தமிழ்நாடு.";
+
+        document.getElementById("supportTitle").innerText="மக்கள் உதவி";
+        document.getElementById("supportText").innerText="உங்கள் குறைகளை கேட்டு தீர்வு காண நாங்கள் உறுதியுடன் உள்ளோம். உங்கள் குரல் முக்கியம்.";
+
+        document.getElementById("joinTitle").innerText="TVK இயக்கத்தில் இணையுங்கள்";
+        document.getElementById("joinText").innerText="தமிழக வெற்றி கழகத்தின் இயக்கத்தில் இணைந்து மக்கள் சேவையில் பங்கெடுக்கலாம்.";
+
+        document.getElementById("footerText").innerText="© 2026 TVK சபரி | தென் சென்னை மாவட்ட செயலாளர் - தமிழக வெற்றி கழகம் | அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.";
+
+      }else{
+        location.reload();
+      }
+    }
+
+    function sendWhatsApp(){
+      let name = document.getElementById("cname").value;
+      let phone = document.getElementById("cphone").value;
+      let message = document.getElementById("cmessage").value;
+
+      let fullMessage = `Name: ${name}%0APhone: ${phone}%0AMessage: ${message}`;
+      
+      // CHANGE NUMBER HERE
+      let whatsappNumber = "919999999999";
+
+      window.open(`https://wa.me/${whatsappNumber}?text=${fullMessage}`, "_blank");
+    }
+  </script>
+
+</body>
+</html>
